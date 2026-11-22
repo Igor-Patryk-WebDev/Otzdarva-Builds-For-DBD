@@ -20,8 +20,7 @@ function KillersPage() {
       if (useGlobalAppStore.getState().activeModals.length > 0) return;
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
       navigate({ to: "/survivors", viewTransition: { types: ["killers-to-survivors"] } });
-    },
-    { enabled: !hasActiveModals, conflictBehavior: "allow" }
+    }, { enabled: !hasActiveModals, conflictBehavior: "allow" }
   );
 
   useHotkey(
@@ -29,8 +28,7 @@ function KillersPage() {
     () => {
       if (useGlobalAppStore.getState().activeModals.length > 0) return;
       navigate({ to: "/", viewTransition: { types: ["slide-left"] } });
-    },
-    { enabled: !hasActiveModals, conflictBehavior: "allow" }
+    }, { enabled: !hasActiveModals, conflictBehavior: "allow" }
   );
 
   return (

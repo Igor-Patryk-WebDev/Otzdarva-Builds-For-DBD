@@ -198,7 +198,7 @@ export const BuildPerksBlock = ({ perks }: BuildPerksBlockProps) => {
           }
         </li>
       ) : (
-        <li className="relative">
+        <li key={perk.name} className="relative">
           <PerkBlock key={perk.name} perkUrl="/images/no_perk.png" className="w-22" />
         </li>
       ))

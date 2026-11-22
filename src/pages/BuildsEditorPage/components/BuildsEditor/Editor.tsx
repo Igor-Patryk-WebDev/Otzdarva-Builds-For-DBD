@@ -28,6 +28,7 @@ export const Editor = () => {
       }}
     >
       <button
+        type="button"
         className="absolute top-4 right-4 bg-neutral-900/40 hover:bg-neutral-900/80 border border-neutral-800 p-2 backdrop-blur-sm rounded-xl shadow-lg active:border-otz transition cursor-pointer group"
         onClick={() => closeBuildsEditorPortal()}
         title="Move Left (Previous)"

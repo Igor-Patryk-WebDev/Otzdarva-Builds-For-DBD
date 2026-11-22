@@ -1,16 +1,22 @@
-import { useScrape } from "@/contexts/AppDataContext"
+import { useScrapeJSON } from "@/hooks/queries/useScrapeJSON"
 
 export const LastUpdated = () => {
-  const scrape = useScrape()
-  const formatedDate = new Date((scrape.other.scrapeRequestUNIX) * 1000).toLocaleDateString()
+  const { data: scrape } = useScrapeJSON();
+
+  const patchNumber = scrape?.other?.patchNumber;
+  const scrapeRequestUNIX = scrape?.other?.scrapeRequestUNIX;
+
+  const formatedDate = scrapeRequestUNIX
+    ? new Date((scrapeRequestUNIX) * 1000).toLocaleDateString()
+    : undefined;
 
   return (
     <div className="flex flex-col items-center mb-4 sm:mb-8 text-neutral-400 text-xs sm:text-sm">
       <p className="">
-        Game version: 10.1.2
+        Game version: {patchNumber ?? "--.-.-"}
       </p>
       <p className="">
-        Last updated: {formatedDate}
+        Last updated: {formatedDate ?? "--.--.----"}
       </p>
     </div>
   )

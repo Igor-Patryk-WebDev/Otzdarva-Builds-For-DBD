@@ -1,7 +1,8 @@
 import z from "zod";
 
 export const scrapeMetaSchema = z.object({
-  scrapeRequestUNIX: z.number()
+  scrapeRequestUNIX: z.number(),
+  patchNumber: z.string()
 });
 
 export const characterSchema = z.object({

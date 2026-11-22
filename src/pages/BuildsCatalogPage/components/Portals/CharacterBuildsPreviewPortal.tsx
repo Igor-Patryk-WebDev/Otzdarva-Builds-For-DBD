@@ -15,7 +15,7 @@ export const ProfileBuildsPortal = ({ }: ProfileBuildsPortalProps) => {
   const profiles = useProfiles();
 
   const selectedProfile = useProfileBuildsPortalSelectedProfile();
-  if (!selectedProfile) return null
+  if (!selectedProfile || !profiles) return null
 
   const currentProfile = profiles[selectedProfile.role]?.find((profile) => profile.name === selectedProfile.name);
   if (!currentProfile) return null

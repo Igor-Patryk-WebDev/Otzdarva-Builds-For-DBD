@@ -21,6 +21,8 @@ export const CategorizedBuildsWrapper = ({ searchQuery, perkQuery }: Categorized
   const selectedRole = useSelectedRole() ?? "killers";
   const profiles = useProfiles();
 
+  if (!profiles) return null;
+
   const lowercasePerkQuery = perkQuery.trim().toLowerCase();
 
   if (lowercasePerkQuery) {

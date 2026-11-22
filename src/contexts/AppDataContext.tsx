@@ -2,16 +2,16 @@ import type { BuildsData } from "@/types/builds.types";
 import type { ProfilesData } from "@/types/profiles.types";
 import type { ScrapeData } from "@/types/scrape.types";
 
-import { createContext, useContext, type ReactNode } from "react"
-import { useCustomProfiles } from "@/hooks/profiles/useCustomProfiles";
+import { type ReactNode, createContext, useContext } from "react"
 import { useBuildsJSON } from "@/hooks/queries/useBuildsJSON"
 import { useScrapeJSON } from "@/hooks/queries/useScrapeJSON";
+import { useProfilesJSON } from "@/hooks/queries/useProfilesJSON";
 import { Loader } from "@/components/shared/Loader";
 
 type AppDataContextType = {
   builds: BuildsData,
-  scrape: ScrapeData
-  profiles: ProfilesData
+  scrape: ScrapeData,
+  profiles: ProfilesData | null,
 }
 
 type AppDataProviderProps = {
@@ -30,7 +30,7 @@ export const useScrape = () => {
   return scrape
 }
 
-export const useProfiles = () => {
+export const useProfiles = (): ProfilesData | null => {
   const { profiles } = useContext(AppDataContext);
   return profiles
 }
@@ -38,18 +38,18 @@ export const useProfiles = () => {
 export const AppDataProvider = ({ children }: AppDataProviderProps) => {
   const { data: builds, isLoading: buildsLoading, error: buildsError } = useBuildsJSON();
   const { data: scrape, isLoading: scrapeLoading, error: scrapeError } = useScrapeJSON();
+  const { data: profiles, isLoading: profilesLoading, error: profilesError } = useProfilesJSON();
 
-  if (buildsError) console.error(buildsError)
-  if (scrapeError) console.error(scrapeError)
+  if (buildsError) console.error(buildsError);
+  if (scrapeError) console.error(scrapeError);
+  if (profilesError) console.error(profilesError);
 
-  const isLoading = buildsLoading || scrapeLoading
+  const isLoading = buildsLoading || scrapeLoading || profilesLoading
+
   if (isLoading || !builds || !scrape) return <Loader />
 
-
-  const profiles = useCustomProfiles({ builds, scrape });
-
   return (
-    <AppDataContext value={{ builds, scrape, profiles }}>
+    <AppDataContext value={{ builds, scrape, profiles: profiles ?? null }}>
       {children}
     </AppDataContext>
   )

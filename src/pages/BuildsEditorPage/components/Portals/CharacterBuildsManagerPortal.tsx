@@ -16,9 +16,9 @@ export const CharacterBuildsManagerPortal = ({ }: CharacterBuildsManagerPortalPr
   const { closeCharacterBuildsEditorPortal } = useCharacterBuildsEditorPortalActions();
 
   const selectedProfile = useCharacterBuildsEditorPortalSelectedProfile();
-  if (!selectedProfile) return null
+  if (!selectedProfile || !profiles) return null
 
-  const currentProfile = profiles[selectedProfile.role].find((profile) => profile.name === selectedProfile.name);
+  const currentProfile = profiles[selectedProfile.role]?.find((profile) => profile.name === selectedProfile.name);
   if (!currentProfile) return null
 
   return (

@@ -33,6 +33,7 @@ function SurvivorsPage() {
     { enabled: !hasActiveModals, conflictBehavior: "allow" }
   );
 
+
   return (
     <ProfilesPageLayout>
       {(searchQuery) => (

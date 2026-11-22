@@ -1,5 +1,5 @@
 import { createFileRoute, useRouter } from "@tanstack/react-router";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Button } from "@/components/shared/Button";
 
@@ -11,6 +11,7 @@ function LoginPage() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const router = useRouter();
+  const queryClient = useQueryClient();
 
   const {
     mutate: login,
@@ -27,7 +28,10 @@ function LoginPage() {
       if (!res.ok) throw new Error("Invalid credentials");
       return res.json();
     },
-    onSuccess: () => router.navigate({ to: "/builds-editor" }),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries();
+      router.navigate({ to: "/builds-editor" });
+    },
   });
 
   const handleSubmit = (e: React.FormEvent) => {

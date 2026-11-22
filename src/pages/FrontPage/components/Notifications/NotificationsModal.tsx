@@ -61,7 +61,7 @@ export const NotificationsModal = ({ isOpen, setIsOpen }: NotificationsModalProp
                 </p>
               }
               {data?.alerts.map((alert) => (
-                <NotificationPanel alert={alert} />
+                <NotificationPanel key={alert.id} alert={alert} />
               ))}
             </div>
           )

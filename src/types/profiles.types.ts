@@ -23,6 +23,7 @@ export type ProfileBuild = Omit<Build, "perks"> & {
 export type ProfileData = Character & {
   builds: ProfileBuild[] | undefined;
   role: Lowercase<DbdRole>;
+  aliases: string[];
 }
 
 export type ProfilesData = {

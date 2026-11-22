@@ -79,9 +79,9 @@ const BuildExpandedViewPerkBlock = ({ role, perk }: BuildExpandedViewPerkBlockPr
 }
 
 const BuildExpandedViewAltPerksList = ({ role, perk, isOpen, onClose }: BuildExpandedViewAltPerksListProps) => {
-  if (!isOpen) return null;
-
   const containerRef = useRef<HTMLDivElement>(null);
+
+  if (!isOpen) return null;
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -93,7 +93,7 @@ const BuildExpandedViewAltPerksList = ({ role, perk, isOpen, onClose }: BuildExp
 
     if (isOpen) document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [isOpen])
+  }, [isOpen, onClose])
 
   return (
     <div

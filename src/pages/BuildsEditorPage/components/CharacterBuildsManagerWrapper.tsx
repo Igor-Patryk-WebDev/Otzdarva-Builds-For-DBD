@@ -97,11 +97,16 @@ export const CharacterBuildsManagerWrapper = ({ profile, filteredBuilds }: Chara
 
   return (
     <div className="relative px-8 sm:px-16 pt-8">
-      <button className='absolute top-4 right-4 bg-otz hover:bg-[hsl(from_var(--color-otz)_h_s_40%)] size-6 sm:size-8 rounded-sm flex items-center justify-center cursor-pointer'
-        onClick={() => closeCharacterBuildsEditorPortal()}>
-        <Icon icon="Close" className="size-5" />
-      </button>
       <div className="relative py-4 border-b border-neutral-800">
+        <button
+          onClick={() => closeCharacterBuildsEditorPortal()}
+          className={`absolute top-0 right-0 hidden xl:flex items-center p-2 rounded-xl border bg-neutral-900/40 hover:bg-neutral-900/80 backdrop-blur-sm transition-all duration-200 cursor-pointer shadow-lg active:border-otz group border-neutral-800 text-neutral-400 hover:text-neutral-200`}
+        >
+          <Icon
+            icon="Close"
+            className={`size-5 transition-transform duration-200 group-hover:scale-110 text-neutral-400 group-hover:text-otz group-active:text-otz group-active:scale-110`}
+          />
+        </button>
         <div>
           <h2 className="text-3xl font-bold">{profile.name}</h2>
           <p className="text-neutral-400">Builds: {buildsCount}</p>

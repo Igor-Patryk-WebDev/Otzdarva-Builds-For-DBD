@@ -24,6 +24,9 @@ export const useAlertAutoDelete = () => {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ id: alert.id }),
         });
+
+        if (!res.ok) return;
+
         const json = await res.json();
         if (json.success) {
           queryClient.setQueryData<AnnouncementsData>(["announcements"], (prev) =>

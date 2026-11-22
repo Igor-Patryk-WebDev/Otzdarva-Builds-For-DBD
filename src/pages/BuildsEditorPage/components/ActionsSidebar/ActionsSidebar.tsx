@@ -1,4 +1,5 @@
 import { useState, type ComponentPropsWithoutRef } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import type { IconName } from "@/utils/IconsData";
 
 import {
@@ -96,6 +97,85 @@ const ActionsSidebarScrapeWikiButton = ({ title, subtext, icon, isActive }: Acti
   )
 }
 
+const ActionsSidebarGenerateProfilesButton = ({ title, subtext, icon, isActive }: ActionsSidebarButtonProps) => {
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const queryClient = useQueryClient();
+
+  const handleGenerate = async () => {
+    if (status === "loading") return;
+    setStatus("loading");
+
+    try {
+      const res = await fetch("/api/generate_profiles.php", {
+        method: "POST",
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setStatus("success");
+        await queryClient.invalidateQueries({ queryKey: ["profiles"] });
+      } else {
+        console.error(data.error);
+        setStatus("error");
+      }
+    } catch (err) {
+      console.error(err);
+      setStatus("error");
+    } finally {
+      setTimeout(() => {
+        setStatus("idle");
+      }, 2000);
+    }
+  };
+
+  return (
+    <button
+      className={`w-full flex items-center border-neutral-800 text-neutral-400 hover:text-neutral-200 justify-between p-2 rounded-xl border bg-neutral-950/40 hover:bg-neutral-950/80 text-sm font-medium transition-all group cursor-pointer active:border-otz ${isActive && "border-otz"}`}
+      onClick={handleGenerate}
+      disabled={status === "loading"}
+    >
+      <div className="flex items-center gap-3">
+        <div className="p-3 rounded-lg bg-black/30">
+          {status === "loading" ? (
+            <div className="size-5 animate-spin rounded-full border-2 border-white border-t-transparent" />
+          ) : status === "success" ? (
+            <Icon icon="Check" className="text-emerald-400 size-5" />
+          ) : status === "error" ? (
+            <Icon icon="Alert" className="text-amber-400 size-5" />
+          ) : (
+            <Icon icon={icon} className={`text-neutral-200 group-hover:text-otz ${isActive && "text-otz"} size-5`} />
+          )}
+        </div>
+        <div className="flex flex-col text-left">
+          <span className="font-semibold text-white">
+            {status === "loading"
+              ? "Generating..."
+              : status === "success"
+                ? "Profiles Generated"
+                : status === "error"
+                  ? "Generation Failed"
+                  : title
+            }
+          </span>
+          <span className="text-xs text-white/70">
+            {status === "loading"
+              ? "Updating profiles.json..."
+              : status === "success"
+                ? "profiles.json is up to date"
+                : status === "error"
+                  ? "Failed to generate file"
+                  : subtext
+            }
+          </span>
+        </div>
+      </div>
+      <Icon
+        icon="ArrowRight"
+        className="text-neutral-200 group-hover:text-otz group-hover:translate-x-0.5 transition-[translate,color] size-6"
+      />
+    </button>
+  );
+};
+
 const ActionsSidebarButton = ({ title, subtext, icon, isActive, onClick, disableSidebarClosing }: ActionsSidebarButtonProps) => {
   const { closeActionsSidebarPortal } = useActionsSidebarPortalActions();
 
@@ -129,8 +209,9 @@ const ActionsSidebarButton = ({ title, subtext, icon, isActive, onClick, disable
 }
 
 export const ActionsSidebar = () => {
-  const scrape = useScrape()
-  const formatedDate = new Date((scrape.other.scrapeRequestUNIX) * 1000).toLocaleDateString()
+  const { other } = useScrape();
+  const { scrapeRequestUNIX, patchNumber } = other;
+  const formatedDate = new Date((scrapeRequestUNIX) * 1000).toLocaleDateString()
 
   const displayMode = useBuildsEditorPageDisplayMode();
   const { setDisplayMode } = useBuildsEditorPageActions();
@@ -211,16 +292,21 @@ export const ActionsSidebar = () => {
                 subtext="Fetch latest characters & perks"
                 icon="Copy"
               />
+              <ActionsSidebarGenerateProfilesButton
+                title="Generate Profiles"
+                subtext="Manually rebuild profiles file"
+                icon="Switch"
+              />
             </div>
           </div>
         </div>
       </div>
       <div className="border-t border-neutral-800 pt-4 text-neutral-400 text-xs sm:text-sm">
         <p>
-          Game version: 10.1.2
+          Game version: {patchNumber ?? "--.-.-"}
         </p>
         <p>
-          Last updated: {formatedDate}
+          Last updated: {formatedDate ?? "--.--.----"}
         </p>
       </div>
     </aside>

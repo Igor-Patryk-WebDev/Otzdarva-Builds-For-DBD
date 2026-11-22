@@ -18,7 +18,7 @@ function RootPage() {
   const navigate = useNavigate();
 
   useHotkey("Q", () =>
-    navigate({ to: "/killers", viewTransition: { types: ["to-killers"] } }),
+    navigate({ to: "/killers", viewTransition: { types: ["to-survivors"] } }),
   );
   useHotkey("E", () =>
     navigate({ to: "/survivors", viewTransition: { types: ["to-survivors"] } }),

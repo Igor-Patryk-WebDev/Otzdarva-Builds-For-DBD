@@ -35,7 +35,7 @@ export const AltPerksListPortal = ({ }: AltPerksListPortalProps) => {
         <h3 className="font-bold text-lg">You can try</h3>
         <ul className="flex flex-col gap-2 max-h-90 sm:max-h-full overflow-y-auto scrollbar-none">
           {selectedPerk.alts.map((alt) => (
-            <li className="flex gap-2">
+            <li key={alt.name} className="flex gap-2">
               <PerkBlock
                 perkUrl={alt.iconUrl}
                 className="w-15 sm:w-20"
