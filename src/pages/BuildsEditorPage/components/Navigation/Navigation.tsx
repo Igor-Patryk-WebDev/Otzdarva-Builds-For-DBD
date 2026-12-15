@@ -40,6 +40,8 @@ const SearchBars = ({ displayMode, searchQuery, setSearchQuery, perkQuery, setPe
           <SearchBar value={perkQuery} onSearch={setPerkQuery} className="flex-1" placeholder="Search for perk..." />
         </div>
       )
+    case "debug":
+      return <div className="flex-1" />
   }
 };
 

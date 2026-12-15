@@ -2,6 +2,7 @@ import { useBuildsEditorPageDisplayMode } from "@/hooks/stores/BuildsEditorStore
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { CategorizedBuildsWrapper } from "@/pages/BuildsEditorPage/components/DisplayModes/CategorizedBuildsWrapper";
 import { CharacterPanelsWrapper } from "@/pages/BuildsEditorPage/components/DisplayModes/CharacterPanelsWrapper";
+import { DebugWrapper } from "@/pages/BuildsEditorPage/components/DisplayModes/DebugWrapper";
 import { BuildsEditorPageLayout } from "@/pages/BuildsEditorPage/layout/BuildsEditorPageLayout";
 
 export const Route = createFileRoute("/builds-editor")({
@@ -23,6 +24,8 @@ function BuildsEditorPage() {
             return <CharacterPanelsWrapper searchQuery={searchQuery} />
           case "categorizedBuilds":
             return <CategorizedBuildsWrapper searchQuery={searchQuery} perkQuery={perkQuery} />
+          case "debug":
+            return <DebugWrapper />
         }
       }}
     </BuildsEditorPageLayout>

@@ -4,7 +4,7 @@ import type { IconName } from "@/utils/IconsData";
 
 import {
   useBuildsEditorPageActions,
-  useBuildsEditorPageDisplayMode
+  useBuildsEditorPageDisplayMode,
 } from "@/hooks/stores/BuildsEditorStores/useBuildsEditorPageStore";
 import { useNotificationsManagerPortalActions } from "@/hooks/stores/BuildsEditorStores/useNotificationsManagerPortalStore";
 import { useActionsSidebarPortalActions } from "@/hooks/stores/BuildsEditorStores/useActionsSidebarPortalStore";
@@ -12,16 +12,23 @@ import { useScrape } from "@/contexts/AppDataContext";
 import { Icon } from "@/components/shared/Icon";
 
 type ActionsSidebarButtonProps = {
-  title: string
-  subtext: string
-  icon: IconName
-  isActive?: boolean
-  onClick?: () => void
-  disableSidebarClosing?: boolean
-} & ComponentPropsWithoutRef<"button">
+  title: string;
+  subtext: string;
+  icon: IconName;
+  isActive?: boolean;
+  onClick?: () => void;
+  disableSidebarClosing?: boolean;
+} & ComponentPropsWithoutRef<"button">;
 
-const ActionsSidebarScrapeWikiButton = ({ title, subtext, icon, isActive }: ActionsSidebarButtonProps) => {
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+const ActionsSidebarScrapeWikiButton = ({
+  title,
+  subtext,
+  icon,
+  isActive,
+}: ActionsSidebarButtonProps) => {
+  const [status, setStatus] = useState<
+    "idle" | "loading" | "success" | "error"
+  >("idle");
 
   const handleScrape = async () => {
     if (status === "loading") return;
@@ -63,7 +70,10 @@ const ActionsSidebarScrapeWikiButton = ({ title, subtext, icon, isActive }: Acti
           ) : status === "error" ? (
             <Icon icon="Alert" className="text-amber-400 size-5" />
           ) : (
-            <Icon icon={icon} className={`text-neutral-200 group-hover:text-otz ${isActive && "text-otz"} size-5`} />
+            <Icon
+              icon={icon}
+              className={`text-neutral-200 group-hover:text-otz ${isActive && "text-otz"} size-5`}
+            />
           )}
         </div>
         <div className="flex flex-col text-left">
@@ -74,8 +84,7 @@ const ActionsSidebarScrapeWikiButton = ({ title, subtext, icon, isActive }: Acti
                 ? "Update is on the way"
                 : status === "error"
                   ? "Scrape Failed"
-                  : title
-            }
+                  : title}
           </span>
           <span className="text-xs text-white/70">
             {status === "loading"
@@ -84,8 +93,7 @@ const ActionsSidebarScrapeWikiButton = ({ title, subtext, icon, isActive }: Acti
                 ? "Give it a minute or two"
                 : status === "error"
                   ? "Scraper had a problem"
-                  : subtext
-            }
+                  : subtext}
           </span>
         </div>
       </div>
@@ -94,8 +102,8 @@ const ActionsSidebarScrapeWikiButton = ({ title, subtext, icon, isActive }: Acti
         className="text-neutral-200 group-hover:text-otz group-hover:translate-x-0.5 transition-[translate,color] size-6"
       />
     </button>
-  )
-}
+  );
+};
 
 const ActionsSidebarGenerateProfilesButton = ({ title, subtext, icon, isActive }: ActionsSidebarButtonProps) => {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
@@ -184,20 +192,19 @@ const ActionsSidebarButton = ({ title, subtext, icon, isActive, onClick, disable
       className={`w-full flex items-center border-neutral-800 text-neutral-400 hover:text-neutral-200 justify-between p-2 rounded-xl border bg-neutral-950/40 hover:bg-neutral-950/80 text-sm font-medium transition-all group cursor-pointer active:border-otz ${isActive && "border-otz"}`}
       onClick={() => {
         onClick?.();
-        !disableSidebarClosing && closeActionsSidebarPortal()
+        !disableSidebarClosing && closeActionsSidebarPortal();
       }}
     >
       <div className="flex items-center gap-3">
         <div className="p-3 rounded-lg bg-black/30">
-          <Icon icon={icon} className={`text-neutral-200 group-hover:text-otz ${isActive && "text-otz"} size-5`} />
+          <Icon
+            icon={icon}
+            className={`text-neutral-200 group-hover:text-otz ${isActive && "text-otz"} size-5`}
+          />
         </div>
         <div className="flex flex-col text-left">
-          <span className="font-semibold text-white">
-            {title}
-          </span>
-          <span className="text-xs text-white/70">
-            {subtext}
-          </span>
+          <span className="font-semibold text-white">{title}</span>
+          <span className="text-xs text-white/70">{subtext}</span>
         </div>
       </div>
       <Icon
@@ -205,8 +212,8 @@ const ActionsSidebarButton = ({ title, subtext, icon, isActive, onClick, disable
         className="text-neutral-200 group-hover:text-otz group-hover:translate-x-0.5 transition-[translate,color] size-6"
       />
     </button>
-  )
-}
+  );
+};
 
 export const ActionsSidebar = () => {
   const { other } = useScrape();
@@ -216,7 +223,8 @@ export const ActionsSidebar = () => {
   const displayMode = useBuildsEditorPageDisplayMode();
   const { setDisplayMode } = useBuildsEditorPageActions();
 
-  const { openNotificationsManagerPortal } = useNotificationsManagerPortalActions();
+  const { openNotificationsManagerPortal } =
+    useNotificationsManagerPortalActions();
   const { closeActionsSidebarPortal } = useActionsSidebarPortalActions();
 
   return (
@@ -244,7 +252,7 @@ export const ActionsSidebar = () => {
         <div className="flex flex-col gap-6">
           <div>
             <span className="text-xs font-semibold text-neutral-400 tracking-wider uppercase px-2 mb-2 block">
-            /// Display Modes
+              /// Display Modes
             </span>
             <div className="flex flex-col gap-2">
               <div className="flex flex-col gap-2">
@@ -267,11 +275,21 @@ export const ActionsSidebar = () => {
                   disableSidebarClosing
                 />
               </div>
+              <div className="flex flex-col gap-2">
+                <ActionsSidebarButton
+                  title="Debug and diagnostics"
+                  subtext="Checks security, data integrity and API connection"
+                  icon="Grid"
+                  isActive={displayMode === "debug"}
+                  onClick={() => setDisplayMode("debug")}
+                  disableSidebarClosing
+                />
+              </div>
             </div>
           </div>
           <div>
             <span className="text-xs font-semibold text-neutral-400 tracking-wider uppercase px-2 mb-2 block">
-            /// Management
+              /// Management
             </span>
             <div className="flex flex-col gap-2">
               <ActionsSidebarButton
@@ -284,7 +302,7 @@ export const ActionsSidebar = () => {
           </div>
           <div>
             <span className="text-xs font-semibold text-neutral-400 tracking-wider uppercase px-2 mb-2 block">
-            /// Other
+              /// Other
             </span>
             <div className="flex flex-col gap-2">
               <ActionsSidebarScrapeWikiButton
